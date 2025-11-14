@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CIOC - Generador de CV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Pantalla de Login -->
+  <div id="login-screen">
+    <div class="login-form">
+      <h2>Login Here</h2>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Email or Phone" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Password" required />
+
+        <button type="submit">Log In</button>
+
+        <p class="social-text">Login with a social media account</p>
+        <div class="social-icons">
+          <button class="social-icon fb"><i class="fa fa-facebook"></i></button>
+          <button class="social-icon tw"><i class="fa fa-twitter"></i></button>
+          <button class="social-icon in"><i class="fa fa-instagram"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div id="main-content" style="display: none;">
+    <header>
+      <h1>CIOC</h1>
+      <p>Crea y guarda tu currículum personalizado</p>
+      <button id="btn-cerrar-sesion">Cerrar sesión</button>
+    </header>
+
+    <main>
+      <!-- Panel de CVs guardados -->
+      <section id="panel-guardados" style="display: none;">
+        <h2>Mis CVs guardados</h2>
+        <div id="lista-cvs"></div>
+        <button id="btn-toggle-guardados">Mostrar CVs guardados</button>
+      </section>
+
+      <!-- Formulario -->
+      <section id="formulario">
+        <h2>Tus datos personales</h2>
+        <form id="form-cv">
+          <!-- Selector de color -->
+          <div class="selector-color">
+            <label>Fondo del CV:</label>
+            <div class="colores-predefinidos">
+              <div class="color-option" style="background:#ffffff;" data-color="#ffffff"></div>
+              <div class="color-option" style="background:#f9f9f9;" data-color="#f9f9f9"></div>
+              <div class="color-option" style="background:#eef2ff;" data-color="#eef2ff"></div>
+              <div class="color-option" style="background:#f0f8f0;" data-color="#f0f8f0"></div>
+              <div class="color-option" style="background:#1e1e1e;" data-color="#1e1e1e"></div>
+              <div class="color-option" style="background:#121212;" data-color="#121212"></div>
+            </div>
+            <input type="color" id="color-personalizado" value="#ffffff" />
+          </div>
+
+          <!-- Foto de perfil -->
+          <div class="foto-perfil-input">
+            <label>Foto de perfil</label>
+            <input type="file" id="foto-perfil" accept="image/*" />
+            <div id="vista-previa-foto"></div>
+          </div>
+
+          <input type="text" id="nombre" placeholder="Nombre completo" required />
+          <input type="email" id="email" placeholder="Correo electrónico" required />
+          <input type="tel" id="telefono" placeholder="Teléfono (opcional)" />
+          <textarea id="resumen" placeholder="Breve resumen profesional"></textarea>
+
+          <!-- Trabajos -->
+          <h3>Trabajos o Proyectos</h3>
+          <div id="trabajos">
+            <div class="trabajo-item">
+              <input type="text" class="trabajo-titulo" placeholder="Título del trabajo" />
+              <input type="url" class="trabajo-enlace" placeholder="Enlace (opcional)" />
+              <input type="file" class="trabajo-archivo" accept=".pdf,.jpg,.png,.jpeg,.doc,.docx" />
+            </div>
+          </div>
+          <button type="button" id="btn-agregar-trabajo">+ Agregar trabajo</button>
+
+          <!-- Experiencia -->
+          <h3>Experiencia laboral</h3>
+          <div id="experiencias">
+            <div class="experiencia-item">
+              <input type="text" class="exp-puesto" placeholder="Puesto" />
+              <input type="text" class="exp-empresa" placeholder="Empresa" />
+              <input type="text" class="exp-fecha" placeholder="Ej: 2020 - 2023" />
+              <textarea class="exp-descripcion" placeholder="Descripción breve"></textarea>
+            </div>
+          </div>
+          <button type="button" id="btn-agregar-exp">+ Agregar experiencia</button>
+
+          <!-- Educación -->
+          <h3>Estudios</h3>
+          <div id="educacion">
+            <div class="educacion-item">
+              <input type="text" class="edu-titulo" placeholder="Título o carrera" />
+              <input type="text" class="edu-institucion" placeholder="Institución" />
+              <input type="text" class="edu-fecha" placeholder="Ej: 2016 - 2020" />
+            </div>
+          </div>
+          <button type="button" id="btn-agregar-edu">+ Agregar estudio</button>
+
+          <!-- Habilidades -->
+          <h3>Habilidades</h3>
+          <textarea id="habilidades" placeholder="Ej: JavaScript, Diseño, Liderazgo"></textarea>
+
+          <div class="form-buttons">
+            <button type="submit">Generar CV</button>
+            <button type="button" id="btn-guardar-cv">💾 Guardar CV</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Vista previa (CV generado) -->
+      <section id="cv-preview" style="display: none;">
+        <div id="cv-contenido"></div>
+        <button id="btn-volver-editor">← Volver al editor</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 CIOC — Tu CV, a tu manera.</p>
+    </footer>
+
+    <!-- Menú de recursos flotante -->
+    <div id="menu-recursos" style="right: -320px;">
+      <div class="menu-contenido">
+        <h3>Recursos Útiles</h3>
+        <ul>
+          <li><a href="https://cv-planner.com" target="_blank">Planificador de CV</a></li>
+          <li><a href="https://unsplash.com" target="_blank">Fotos libres</a></li>
+          <li><a href="https://canva.com" target="_blank">Diseña tu CV</a></li>
+          <li><a href="https://github.com" target="_blank">Portafolio en GitHub</a></li>
+          <li><a href="https://linkedin.com" target="_blank">Optimiza tu LinkedIn</a></li>
+          <li><a href="https://europa.eu/europass" target="_blank">Modelo Europass</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <button id="btn-toggle-recursos">☰</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
